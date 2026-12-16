@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.3](https://github.com/bscotch/igor-setup/compare/v1.4.2...v1.4.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* Can properly discover the LTS runtimes based on the IDE version in the yyp. ([03a3747](https://github.com/bscotch/igor-setup/commit/03a374768b3a53a5efff7f69e1303d52c151f5ff))
+
 ## [1.4.2](https://github.com/bscotch/igor-setup/compare/v1.4.1...v1.4.2) (2026-06-04)
 
 
