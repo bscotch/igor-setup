@@ -13,15 +13,16 @@
     "module": "es2020",
     "lib": ["es2020"],
     "outDir": "./build",
+    "rootDir": "./src",
+    "types": ["node", "mocha"],
     "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     // "strict": true,
     "checkJs": true,
     "allowJs": true,
     "skipLibCheck": true,
-    "baseUrl": ".",
     "paths": {
       /*
         Allow using e.g. `import '@/sample-module' instead of using relative paths.
@@ -36,9 +37,9 @@
         (Note that using a "$" instead of "@" makes it less ambiguous if you are referring
         to a local or npm module.)
       */
-      "@/*": ["src/lib/*"],
-      "$/*": ["src/*"],
-      "$test/*": ["src/test/*"]
+      "@/*": ["./src/lib/*"],
+      "$/*": ["./src/*"],
+      "$test/*": ["./src/test/*"]
     }
   }
 }

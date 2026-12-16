@@ -10,8 +10,8 @@ const sandboxRoot = resolve("./sandbox");
 const gmSandboxRoot = resolve("./gm-sandbox");
 const bootstrapperRoot = resolve("./bootstrapper");
 const accessKey = process.env.ACCESS_KEY as string;
-const defaultTargetRuntime = "2024.1400.0.802";
-const defaultIDEVersion = "2024.1400.0.795";
+const defaultTargetRuntime = "2026.1.1.30";
+const defaultIDEVersion = "2026.1.1.34";
 const targetRuntime = process.env.TARGET_RUNTIME || defaultTargetRuntime;
 const localSettingsOverrideFile = join(
   sandboxRoot,

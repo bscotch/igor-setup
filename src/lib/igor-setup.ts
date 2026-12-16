@@ -5,9 +5,9 @@ import { LocalSettings, ModuleAliases, RuntimeReceipt } from "$/lib/types.js";
 import ps from "child_process";
 import https from "https";
 import admzip from "adm-zip";
-import plist from "plist";
+import * as plist from "plist";
 import * as core from "@actions/core";
-import { fetchReleasesSummaryWithNotes } from "@bscotch/gamemaker-releases";
+import { fetchReleasesFeed } from "@bscotch/gamemaker-releases";
 
 export class IgorSetup {
   igorExecutable = "";
@@ -62,8 +62,8 @@ export class IgorSetup {
     } else {
       throw new Error("Could not find the `IDEVersion` key in the yyp file.");
     }
-    const releases = await fetchReleasesSummaryWithNotes();
-    const release = releases.find((r) => r.ide.version == ideVersion);
+    const { releases } = await fetchReleasesFeed();
+    const release = releases.find((r) => r.version == ideVersion);
     const matchingRuntimeVersion = release?.runtime.version as string;
     return matchingRuntimeVersion;
   }
@@ -250,6 +250,8 @@ export class IgorSetup {
         case "linux":
           modules = ["android"];
           break;
+        default:
+          modules = [];
       }
     }
 

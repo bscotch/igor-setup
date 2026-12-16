@@ -9,3 +9,4 @@ bootstrapper
 runtimes
 .env
 settings_override.json
+.DS_Store
